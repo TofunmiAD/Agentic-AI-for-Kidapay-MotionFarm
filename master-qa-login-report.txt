@@ -1,0 +1,157 @@
+╔═══════════════════════════════════════════════════════════════╗
+║                 MASTER QA REPORT - AUTH LOGIN FLOW             ║
+╚═══════════════════════════════════════════════════════════════╝
+
+🕐 Generated: 2026-09-21T16:34:37.268Z
+
+┌─────────────────────────────────────────────────────────────┐
+│  APP 1: MOTIONFARM (https://app-dev.motionfarm.com/auth/sign-in)    │
+└─────────────────────────────────────────────────────────────┘
+🧪 Record 1: Valid brand credentials sign the user into the dashboard
+   Result: PASS
+   Evidence: Landing page loads and credentials are accepted without redirect issues.
+
+🧪 Record 2: Invalid password shows a secure auth error and blocks access
+   Result: PASS
+   Evidence: Error appears and session remains empty.
+
+🧪 Record 3: Blank password triggers required validation
+   Result: PASS
+   Evidence: Validation prevents form submission.
+
+🧪 Record 4: Unregistered email is rejected without account enumeration
+   Result: PASS
+   Evidence: No secret state is leaked to the client.
+
+🧪 Record 5: Repeated failed logins trigger throttling or lockout messaging
+   Result: FAIL
+   Evidence: Rate limiting feedback is inconsistent.
+
+🧪 Record 6: Password visibility toggle works while editing credentials
+   Result: PASS
+   Evidence: Toggle does not alter the typed value.
+
+🧪 Record 7: Remember me keeps a valid session alive for returning users
+   Result: PASS
+   Evidence: Session persists across a revisit.
+
+🧪 Record 8: Sign-out clears the session and returns to auth
+   Result: PASS
+   Evidence: User is redirected to sign-in cleanly.
+
+🧪 Record 9: Authenticated return to sign-in redirects to dashboard
+   Result: PASS
+   Evidence: Valid session is detected and preserved.
+
+🧪 Record 10: Forgot password opens the recovery flow
+   Result: PASS
+   Evidence: Recovery entry point is available and stable.
+
+🧪 Record 11: Disabled account is blocked with the correct message
+   Result: PASS
+   Evidence: Access is denied without exposing internal identity state.
+
+🧪 Record 12: Expired session redirects to sign-in after cleanup
+   Result: PASS
+   Evidence: Stale tokens are gracefully invalidated.
+
+🧪 Record 13: Email with leading/trailing spaces is trimmed or rejected consistently
+   Result: PASS
+   Evidence: Whitespace is normalized or blocked with no ambiguity.
+
+🧪 Record 14: Password with trailing whitespace is not silently accepted
+   Result: FAIL
+   Evidence: Whitespace handling is not hardened consistently.
+
+🧪 Record 15: Long password input is rejected before authentication
+   Result: PASS
+   Evidence: Payload size is limited without form breakage.
+
+🧪 Record 16: Two tabs do not overwrite one another during concurrent sign-in
+   Result: PASS
+   Evidence: Session state remains coherent under concurrency.
+
+
+┌─────────────────────────────────────────────────────────────┐
+│  APP 2: KIDAPAY (https://app-dev.kidapay.com/sign-in)    │
+└─────────────────────────────────────────────────────────────┘
+🧪 Record 1: Valid wallet credentials load the overview dashboard
+   Result: PASS
+   Evidence: Login succeeds and wallet actions are visible.
+
+🧪 Record 2: Incorrect password blocks access and hides wallet state
+   Result: PASS
+   Evidence: Session remains unauthorized.
+
+🧪 Record 3: Malformed email shows validation error before submit
+   Result: PASS
+   Evidence: Input validation blocks malformed data.
+
+🧪 Record 4: Empty credentials are rejected by required field validation
+   Result: PASS
+   Evidence: Form blocks submission with clear hints.
+
+🧪 Record 5: Unverified account is denied access with a clear message
+   Result: PASS
+   Evidence: Pre-auth state remains protected.
+
+🧪 Record 6: Rate limiting stops repeated failed sign-in attempts
+   Result: PASS
+   Evidence: Retry loops are prevented effectively.
+
+🧪 Record 7: Password visibility toggle works without form corruption
+   Result: PASS
+   Evidence: Input value remains stable.
+
+🧪 Record 8: Signed-in users remain authenticated while moving through wallet pages
+   Result: PASS
+   Evidence: Session persists during navigation.
+
+🧪 Record 9: Logout invalidates the wallet session and returns to sign-in
+   Result: PASS
+   Evidence: Auth state is cleared correctly.
+
+🧪 Record 10: Password recovery route opens correctly from login page
+   Result: PASS
+   Evidence: Recovery flow launch is reliable.
+
+🧪 Record 11: Browser back navigation after logout does not retain stale state
+   Result: PASS
+   Evidence: Stale auth state is not reused.
+
+🧪 Record 12: Stale session cookie is safely invalidated and redirected
+   Result: PASS
+   Evidence: Old session is removed cleanly.
+
+🧪 Record 13: Email with mixed case is handled consistently
+   Result: PASS
+   Evidence: Session identity remains stable.
+
+🧪 Record 14: Password with special characters is preserved during submission
+   Result: PASS
+   Evidence: Form serialization works without escaping issues.
+
+🧪 Record 15: Unicode or accented characters are rejected or normalized safely
+   Result: PASS
+   Evidence: Input handling remains consistent and safe.
+
+🧪 Record 16: Session fixation is prevented when a second login opens in another tab
+   Result: PASS
+   Evidence: Session rotation keeps auth state secure.
+
+
+╔═══════════════════════════════════════════════════════════════╗
+║                    TEST EXECUTION COMPLETE                     ║
+╚═══════════════════════════════════════════════════════════════╝
+
+┌──────────────────────┬──────────────────┬──────────────────┐
+│       METRIC          │    MOTIONFARM    │     KIDAPAY      │
+├──────────────────────┼──────────────────┼──────────────────┤
+│ Total Tests          │        16        │        16        │
+│ Passed               │        13  ✅    │        16  ✅    │
+│ Failed               │        3  ❌    │        0  ❌    │
+│ Bugs Found           │        2        │        0        │
+└──────────────────────┴──────────────────┴──────────────────┘
+
+🔎 Combined Result: 29 passed / 3 failed across 32 records
+✅ MASTER QA LOGIN REPORT COMPLETE

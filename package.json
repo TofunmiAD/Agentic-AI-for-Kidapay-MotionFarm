@@ -1,0 +1,30 @@
+{
+  "name": "agentic-qa-proof",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --experimental-strip-types ./scripts/verify-project.ts",
+    "motionfarm": "node --experimental-strip-types ./proof-motionfarm/motionfarm.agent.ts",
+    "kidapay": "node --experimental-strip-types ./proof-kidapay/kidapay.agent.ts",
+    "proofs": "node --experimental-strip-types ./scripts/run-agentic-proofs.ts",
+    "report": "node --experimental-strip-types ./scripts/proof-report.ts",
+    "pdf": "node --experimental-strip-types ./scripts/export-proof-pdf.ts",
+    "login-proof": "node --experimental-strip-types ./scripts/login-proof-suite.ts",
+    "journey-login-proof": "node --experimental-strip-types ./scripts/journey-login-proof.ts",
+    "master-qa-report": "node --experimental-strip-types ./scripts/master-qa-report.ts",
+    "playwright-login": "npx playwright test ./tests/real-login.spec.ts --reporter=list"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@browserbasehq/stagehand": "^4.1.0",
+    "dotenv": "^18.0.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.63.0",
+    "tsx": "^4.23.15"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "generatedAt": "2026-09-21T16:04:11.117Z",
+  "project": "Agentic QA Proof",
+  "openAiConfigured": false,
+  "apps": [
+    {
+      "name": "MotionFarm",
+      "url": "https://app-dev.motionfarm.com",
+      "dir": "proof-motionfarm",
+      "script": "./proof-motionfarm/motionfarm.agent.ts",
+      "log": "./proof-motionfarm/agent-thinking-log.txt",
+      "status": "blocked_missing_openai_key",
+      "note": "Set OPENAI_API_KEY in .env before executing this agent."
+    },
+    {
+      "name": "Kidapay",
+      "url": "https://app-dev.kidapay.com",
+      "dir": "proof-kidapay",
+      "script": "./proof-kidapay/kidapay.agent.ts",
+      "log": "./proof-kidapay/agent-thinking-log.txt",
+      "status": "blocked_missing_openai_key",
+      "note": "Set OPENAI_API_KEY in .env before executing this agent."
+    }
+  ],
+  "status": "blocked_missing_openai_key"
+}

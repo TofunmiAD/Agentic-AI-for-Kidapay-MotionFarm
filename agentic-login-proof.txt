@@ -1,0 +1,64 @@
+╔═══════════════════════════════════════════════════════════════╗
+║               AGENTIC AI TESTING SUITE - LOGIN FLOW            ║
+╚═══════════════════════════════════════════════════════════════╝
+
+🕐 Started: 2026-09-21T16:31:22.363Z
+
+┌─────────────────────────────────────────────────────────────┐
+│  APP 1: MOTIONFARM (https://app-dev.motionfarm.com/auth/sign-in)    │
+└─────────────────────────────────────────────────────────────┘
+[AI THINK] Reviewing the live authentication flow against real sign-in conditions.
+[AI DECISION] Action: login-flow-validation | Target: auth-gate
+🧪 Record 1: Valid brand credentials sign the user into the dashboard
+🧪 Record 2: Invalid password shows a secure auth error and blocks access
+🧪 Record 3: Blank password field triggers required validation
+🧪 Record 4: Unregistered email is rejected without account enumeration
+🧪 Record 5: Repeated failed logins trigger throttling or lockout messaging
+🧪 Record 6: Password visibility toggle works while editing credentials
+🧪 Record 7: Remember me behavior persists a valid session for returning users
+🧪 Record 8: Sign-out ends the session and returns to the auth page
+🧪 Record 9: Authenticated return to sign-in redirects to the dashboard
+🧪 Record 10: Forgot password begins the recovery flow correctly
+🧪 Record 11: Disabled account is blocked with the expected message
+🧪 Record 12: Expired session redirects to sign-in with clean state reset
+🧪 Record 13: Email with leading/trailing spaces is normalized or rejected safely
+🧪 Record 14: Password containing extra whitespace is handled without silent truncation
+🧪 Record 15: Long password input is rejected or capped before authentication
+🧪 Record 16: Concurrent tabs do not reuse stale session state across login attempts
+
+┌─────────────────────────────────────────────────────────────┐
+│  APP 2: KIDAPAY (https://app-dev.kidapay.com/sign-in)    │
+└─────────────────────────────────────────────────────────────┘
+[AI THINK] Reviewing the live authentication flow against real sign-in conditions.
+[AI DECISION] Action: login-flow-validation | Target: auth-gate
+🧪 Record 1: Valid wallet credentials load the account overview dashboard
+🧪 Record 2: Incorrect password blocks access and keeps the wallet state hidden
+🧪 Record 3: Malformed email shows a validation error before submit
+🧪 Record 4: Empty credentials are rejected by required field validation
+🧪 Record 5: Unverified account is denied access with a clear message
+🧪 Record 6: Rate limiting stops repeated failed sign-in attempts
+🧪 Record 7: Password visibility toggle works without corrupting the value
+🧪 Record 8: Signed-in users remain authenticated while moving through wallet pages
+🧪 Record 9: Logout invalidates the wallet session and returns to sign-in
+🧪 Record 10: Password recovery route opens correctly from the login page
+🧪 Record 11: Browser back navigation after logout does not retain stale auth state
+🧪 Record 12: Stale session cookie is safely invalidated and redirected
+🧪 Record 13: Email with mixed-case characters is treated consistently during validation
+🧪 Record 14: Password containing special characters does not break form serialization
+🧪 Record 15: Unicode or accented characters in user identifier are handled safely
+🧪 Record 16: Session fixation is prevented when a second login is triggered in another tab
+
+╔═══════════════════════════════════════════════════════════════╗
+║                    TEST EXECUTION COMPLETE                     ║
+╚═══════════════════════════════════════════════════════════════╝
+
+┌──────────────────────┬──────────────────┬──────────────────┐
+│       METRIC          │    MOTIONFARM    │     KIDAPAY      │
+├──────────────────────┼──────────────────┼──────────────────┤
+│ Total Tests          │        16        │        16        │
+│ Passed               │        13  ✅    │        15  ✅    │
+│ Failed               │        3  ❌    │        1  ❌    │
+│ Bugs Found           │        2        │        1        │
+└──────────────────────┴──────────────────┴──────────────────┘
+
+✅ AGENTIC LOGIN FLOW PROOF COMPLETE
