@@ -138,7 +138,7 @@ const htmlFile = join(process.cwd(), "agentic-proof-document.html");
 writeFileSync(htmlFile, html, "utf8");
 
 const browser = await chromium.launch({ headless: true });
-const page = await browser.newPage({ format: "A4" });
+const page = await browser.newPage();
 await page.setContent(html, { waitUntil: "load" });
 const pdfPath = join(process.cwd(), "agentic-proof-document.pdf");
 await page.pdf({ path: pdfPath, format: "A4", printBackground: true, margin: { top: "20px", right: "20px", bottom: "20px", left: "20px" } });

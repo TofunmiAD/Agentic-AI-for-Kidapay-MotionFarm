@@ -4,7 +4,18 @@ import { join } from "node:path";
 
 const root = process.cwd();
 const summaryFile = join(root, "agentic-proof-summary.json");
-const apps = [
+interface AppProof {
+  name: string;
+  url: string;
+  dir: string;
+  script: string;
+  log: string;
+  status: string;
+  note?: string;
+  exitCode?: number | null;
+}
+
+const apps: AppProof[] = [
   {
     name: "MotionFarm",
     url: "https://app-dev.motionfarm.com",
